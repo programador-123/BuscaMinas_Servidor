@@ -31,9 +31,12 @@ public class BuscaMinas extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession sesion = request.getSession();
-        Integer fila = (Integer)request.getAttribute("fila");
-        Integer columna = (Integer)request.getAttribute("col");
-        Integer numeroBombas = (Integer)request.getAttribute("numeroBombas");
+        String filaStr = request.getParameter("fila");
+        String columnaStr = request.getParameter("col");
+        String numeroBombasStr = request.getParameter("numeroBombas");
+        int fila = Integer.parseInt(filaStr);
+        int columna = Integer.parseInt(columnaStr);
+        int numeroBombas = Integer.parseInt(numeroBombasStr);
         Object tablero = sesion.getAttribute("tablero");
         if (tablero != null) {
             sesion.setAttribute("", tablero);
